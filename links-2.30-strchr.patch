@@ -1,0 +1,14 @@
+Clang 23 treats strchr() on a const string as returning const char *,
+so the POST separator cannot be cleared through that pointer.
+ud itself is mutable.
+--- links-2.30/ftp.c	2022-01-19 20:51:11.000000000 +0100
++++ links-2.30/ftp.c	2026-12-03 01:28:57.755342366 +0100
+@@ -768,7 +768,7 @@
+ } while (0)
+ 		A(ftp_head);
+ 		ud = stracpy(get_url_data(c->url));
+-		if (strchr(cast_const_char ud, POST_CHAR)) *strchr(cast_const_char ud, POST_CHAR) = 0;
++		if (strchr(cast_const_char ud, POST_CHAR)) *strchr(cast_char ud, POST_CHAR) = 0;
+ 		s0 = init_str();
+ 		s0l = 0;
+ 		add_conv_str(&s0, &s0l, ud, (int)strlen(cast_const_char ud), -1);
